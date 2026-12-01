@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeedbackIQ Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, precise, written by an engineer for engineers
+IDEA: the app's own analyzer screen, a dark console panel lit by a teal trace
+PICTURE: a live-looking spectrum trace with one ringing peak flagged and cut
+COLOUR and TYPE: deep teal-black ground, white ink, teal #4fe3d0 accent, red for the ring; Inter + JetBrains Mono for readouts
+LAYOUT: hero with picture, then contact, FAQ, requirements, privacy; single column under 600px
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f7,#0b1316);--panel:light-dark(#ffffff,#121b1f);--line:light-dark(#d8e2e2,#22303a);--ink:light-dark(#0e1a1e,#eef4f5);--mute:light-dark(#4d5f66,#93a5ad);--teal:light-dark(#0f9e8c,#4fe3d0);--ring:#ff5a6a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+.brand svg{width:28px;height:28px}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--teal)}
+.hero{padding:clamp(32px,5vw,64px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;margin:0 0 16px;text-wrap:balance;font-weight:700}
+.lead{color:var(--mute);font-size:17px;max-width:34em;margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--teal);color:#06201c;font-weight:600;text-decoration:none}
+.mail{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--mute);margin-top:12px}
+.scope{background:#0b1316;border:1px solid #22303a;border-radius:16px;padding:14px;position:relative;min-height:300px}
+.scope svg{width:100%;height:100%;display:block}
+.tag{position:absolute;font:500 12px/1 "JetBrains Mono",monospace;padding:6px 8px;border-radius:6px}
+.t1{top:18px;right:18px;background:rgba(255,90,106,.15);color:#ff8a96}
+.t2{bottom:18px;left:18px;background:rgba(79,227,208,.14);color:#4fe3d0}
+section{padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line)}
+h2{font-size:28px;line-height:1.15;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mute)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--teal);font-weight:700}details[open] summary::after{content:"\2212"}
+summary:focus-visible,.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+details p,details ul{margin:0;padding:0 18px 16px;color:var(--mute)}details ul{padding-left:38px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.scope{min-height:240px}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 1.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0b1316" stroke="#22303a"/><path d="M4 18h5l2-6 2 10 2-16 2 12 2-4h5" fill="none" stroke="#4fe3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>FeedbackIQ</div>
+  <nav aria-label="Sections"><a href="#contact">Contact</a><a href="#faq">FAQ</a><a href="#requirements">Requirements</a><a href="#privacy">Privacy</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>FeedbackIQ support</h1>
+      <p class="lead">Help for live sound engineers using FeedbackIQ on iPhone, iPad, and Mac. Questions, bug reports, and console compatibility requests all go to the same inbox, and a real person answers.</p>
+      <a class="btn" href="mailto:leandroadiazr@icloud.com?subject=FeedbackIQ%20support">Email support</a>
+      <div class="mail">leandroadiazr@icloud.com</div>
+    </div>
+    <div class="scope" aria-label="Illustration of a spectrum with a feedback peak detected and cut">
+      <svg viewBox="0 0 520 300" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="#1c2a31" stroke-width="1">
+          <line x1="0" y1="60" x2="520" y2="60"/><line x1="0" y1="120" x2="520" y2="120"/><line x1="0" y1="180" x2="520" y2="180"/><line x1="0" y1="240" x2="520" y2="240"/>
+          <line x1="104" y1="0" x2="104" y2="300"/><line x1="208" y1="0" x2="208" y2="300"/><line x1="312" y1="0" x2="312" y2="300"/><line x1="416" y1="0" x2="416" y2="300"/>
+        </g>
+        <path d="M0 220 C40 200 70 190 110 196 S170 178 210 186 S260 176 290 182 L300 182 L306 40 L312 182 S360 176 400 192 S470 214 520 230" fill="none" stroke="#4fe3d0" stroke-width="2.5" opacity=".9"/>
+        <path d="M0 150 L270 150 C290 150 296 150 300 172 L306 210 L312 172 C316 150 322 150 342 150 L520 150" fill="none" stroke="#7cf0a8" stroke-width="2" stroke-dasharray="6 6"/>
+        <line x1="306" y1="20" x2="306" y2="290" stroke="#ff5a6a" stroke-width="1.5" stroke-dasharray="4 4" class="pulse"/>
+        <circle cx="306" cy="40" r="6" fill="#ff5a6a" class="pulse"/>
+      </svg>
+      <span class="tag t1">2,512 Hz · FPI 91</span>
+      <span class="tag t2">Suggested PEQ −3 dB · Q 18</span>
+    </div>
+  </div>
+
+  <section id="contact">
+    <h2>Get in touch</h2>
+    <div class="grid">
+      <div class="card"><h3>Email</h3><p><a href="mailto:leandroadiazr@icloud.com">leandroadiazr@icloud.com</a><br>Replies usually within two business days.</p></div>
+      <div class="card"><h3>Reporting a bug</h3><p>Include your device, OS version, app version, the input you were using, and what you expected to see. A session JSON export helps a lot.</p></div>
+      <div class="card"><h3>Console requests</h3><p>Using a Behringer or Midas console that isn't listed below? Send the model and firmware version.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Common questions</h2>
+    <details><summary>Does FeedbackIQ change anything on my mixer?</summary><p>No. Mixer integration is read-only. FeedbackIQ reads EQ state to show it next to the suggested correction. It never sends fader, mute, routing, scene, phantom power, or EQ changes. You apply every cut yourself at the console.</p></details>
+    <details><summary>Why isn't a feedback tone being flagged?</summary><ul><li>Check that the right input and channel are selected in the status bar at the top of the screen.</li><li>Make sure the input isn't clipping. Clipped measurements are ignored.</li><li>Recommendations appear only at high confidence, after growth, stability, and precision checks all pass. Developing tones are shown on Feedback Radar first.</li></ul></details>
+    <details><summary>A sustained note was flagged as feedback. Why?</summary><p>Detection is heuristic. Music penalties lower the score for harmonics, vibrato, and rhythmic patterns, but a long, steady, growing note can still score high. Always confirm by ear before cutting.</p></details>
+    <details><summary>My console isn't found on the network.</summary><ul><li>Put the device and the console on the same network and subnet.</li><li>Allow Local Network access for FeedbackIQ in Settings.</li><li>If broadcast discovery is blocked, enter the console's IPv4 address manually in Classic › Devices › Open Mixer Console.</li></ul></details>
+    <details><summary>How do I pair a second device as a measurement zone?</summary><p>On the capture device, go to Classic › Devices › Share This Analyzer. On the monitoring device, tap Find Analyzers, pick it, and enter the pairing code shown on the host. Both devices must be on the same local Wi-Fi.</p></details>
+    <details><summary>Is the SPL reading accurate?</summary><p>Without a reference, levels are shown as dBFS and labeled relative. With an external 1 kHz calibrator and Save Reference, SPL is an engineering estimate valid for that input, gain, and setup. It is not a certified measurement.</p></details>
+    <details><summary>Capture stopped when I switched apps.</summary><p>Capture stops when the app goes to the background, and when an explicitly selected input is unplugged. Bring the app back to the foreground or reconnect the input, then start capture again.</p></details>
+  </section>
+
+  <section id="requirements">
+    <h2>Requirements and supported consoles</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Item</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>iPhone and iPad</td><td>iOS / iPadOS 18 or later</td></tr>
+        <tr><td>Mac</td><td>macOS 15 or later</td></tr>
+        <tr><td>Input</td><td>Built-in microphone or a compatible USB audio interface</td></tr>
+        <tr><td>X32 / M32 family</td><td>X32 Full, Compact, Producer, Rack, Core; M32, M32R, M32C</td></tr>
+        <tr><td>WING family</td><td>WING Full, Compact, Rack</td></tr>
+        <tr><td>X Air / M-Air</td><td>XR18, X18, XR16, XR12, MR18, MR12. Confirmed on X18; others pending hardware validation.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <p style="max-width:44em;color:var(--mute);margin:0">Microphone audio is analyzed on your device and is never played back, recorded as raw audio, or sent to a server. There are no accounts. Device-to-device sharing uses Bonjour on your local network with encrypted pairing, and no internet or cloud service is involved. Sessions stay on your device unless you export them yourself.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Sunset Canyon LLC · FeedbackIQ</div></footer>
+</body>
+</html>
